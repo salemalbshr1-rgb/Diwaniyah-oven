@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنور الديوانية - Diwaniyah Oven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .menu-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-gradient-to-r from-amber-900 to-amber-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-white rounded-full p-1 flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <circle cx="100" cy="100" r="98" fill="#f5f5dc" stroke="#8b6f47" stroke-width="2"/>
+                            <path d="M 40 140 Q 40 60, 100 60 Q 160 60, 160 140" fill="none" stroke="#8b6f47" stroke-width="3"/>
+                            <line x1="100" y1="60" x2="100" y2="140" stroke="#8b6f47" stroke-width="3"/>
+                            <line x1="60" y1="75" x2="95" y2="60" stroke="#8b6f47" stroke-width="2"/>
+                            <line x1="70" y1="90" x2="95" y2="70" stroke="#8b6f47" stroke-width="2"/>
+                            <line x1="80" y1="105" x2="95" y2="85" stroke="#8b6f47" stroke-width="2"/>
+                            <line x1="90" y1="120" x2="95" y2="100" stroke="#8b6f47" stroke-width="2"/>
+                            <line x1="105" y1="60" x2="140" y2="75" stroke="#8b6f47" stroke-width="2"/>
+                            <line x1="105" y1="70" x2="130" y2="90" stroke="#8b6f47" stroke-width="2"/>
+                            <line x1="105" y1="85" x2="120" y2="105" stroke="#8b6f47" stroke-width="2"/>
+                            <line x1="105" y1="100" x2="110" y2="120" stroke="#8b6f47" stroke-width="2"/>
+                            <rect x="50" y="75" width="12" height="12" fill="#8b6f47" transform="rotate(45 56 81)"/>
+                            <path d="M 56 95 l -3 -5 l -3 5 l -5 -3 l 5 3 l -5 3 l 5 -3 l 3 5 l 3 -5 l 5 3 l -5 -3 l 5 -3 z" fill="#c4a576"/>
+                            <rect x="50" y="105" width="12" height="12" fill="#8b6f47" transform="rotate(45 56 111)"/>
+                            <path d="M 56 125 l -3 -5 l -3 5 l -5 -3 l 5 3 l -5 3 l 5 -3 l 3 5 l 3 -5 l 5 3 l -5 -3 l 5 -3 z" fill="#c4a576"/>
+                            <path d="M 120 90 Q 120 105, 135 105 Q 150 105, 150 120 L 150 130 L 120 130 Z" fill="none" stroke="#8b6f47" stroke-width="2.5"/>
+                            <ellipse cx="135" cy="122" rx="8" ry="2" fill="#c4a576"/>
+                            <path d="M 132 85 Q 132 80, 135 78 Q 138 80, 138 85" fill="#8b6f47"/>
+                            <rect x="40" y="138" width="120" height="8" fill="#8b6f47"/>
+                        </svg>
+                    </div>
+                    <div class="text-right">
+                        <h1 class="text-xl font-bold">تنور الديوانية</h1>
+                        <p class="text-xs text-amber-200">Diwaniyah Oven</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-2">
+                    <button onclick="showPage('home')" class="nav-button flex items-center gap-2 px-4 py-2 rounded-lg transition-all bg-white text-amber-900 shadow-md" id="nav-home">
+                        <span>🏠</span>
+                        <span class="hidden md:inline">الرئيسية</span>
+                    </button>
+                    <button onclick="showPage('menu')" class="nav-button flex items-center gap-2 px-4 py-2 rounded-lg transition-all hover:bg-amber-800" id="nav-menu">
+                        <span>📋</span>
+                        <span class="hidden md:inline">المنيو</span>
+                    </button>
+                    <button onclick="showPage('booking')" class="nav-button flex items-center gap-2 px-4 py-2 rounded-lg transition-all hover:bg-amber-800" id="nav-booking">
+                        <span>📅</span>
+                        <span class="hidden md:inline">الحجوزات</span>
+                    </button>
+                    <button onclick="showPage('contact')" class="nav-button flex items-center gap-2 px-4 py-2 rounded-lg transition-all hover:bg-amber-800" id="nav-contact">
+                        <span>📞</span>
+                        <span class="hidden md:inline">التواصل</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="page-home" class="page-content">
+        <div class="relative h-96 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200');">
+            <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                <div class="text-center text-white px-4">
+                    <div class="mb-6 flex justify-center">
+                        <div class="w-32 h-32 bg-white rounded-full p-3 shadow-2xl flex items-center justify-center">
+                            <svg viewBox="0 0 200 200" class="w-full h-full">
+                                <circle cx="100" cy="100" r="98" fill="#f5f5dc" stroke="#8b6f47" stroke-width="2"/>
+                                <path d="M 40 140 Q 40 60, 100 60 Q 160 60, 160 140" fill="none" stroke="#8b6f47" stroke-width="3"/>
+                                <line x1="100" y1="60" x2="100" y2="140" stroke="#8b6f47" stroke-width="3"/>
+                                <rect x="50" y="75" width="12" height="12" fill="#8b6f47" transform="rotate(45 56 81)"/>
+                                <path d="M 56 95 l -3 -5 l -3 5 l -5 -3 l 5 3 l -5 3 l 5 -3 l 3 5 l 3 -5 l 5 3 l -5 -3 l 5 -3 z" fill="#c4a576"/>
+                                <rect x="50" y="105" width="12" height="12" fill="#8b6f47" transform="rotate(45 56 111)"/>
+                                <path d="M 120 90 Q 120 105, 135 105 Q 150 105, 150 120 L 150 130 L 120 130 Z" fill="none" stroke="#8b6f47" stroke-width="2.5"/>
+                                <rect x="40" y="138" width="120" height="8" fill="#8b6f47"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 class="text-5xl font-bold mb-4">تنور الديوانية</h1>
+                    <p class="text-2xl mb-2">Diwaniyah Oven</p>
+                    <p class="text-xl text-amber-200">أصالة الطعم... دفء الضيافة</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition-shadow">
+                    <div class="text-6xl mb-4">🍞</div>
+                    <h3 class="text-2xl font-bold text-amber-900 mb-3">خبز التنور الطازج</h3>
+                    <p class="text-gray-600">خبز تنور طازج يُخبز يومياً على الطريقة التقليدية</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition-shadow">
+                    <div class="text-6xl mb-4">🥐</div>
+                    <h3 class="text-2xl font-bold text-amber-900 mb-3">فطائر متنوعة</h3>
+                    <p class="text-gray-600">فطائر محشوة بأشهى الحشوات من جبن وزعتر وأكثر</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition-shadow">
+                    <div class="text-6xl mb-4">⭐</div>
+                    <h3 class="text-2xl font-bold text-amber-900 mb-3">أطباق مميزة</h3>
+                    <p class="text-gray-600">بيتزا الديوانية وبوكس الجمعة وأطباق خاصة</p>
+                </div>
+            </div>
+
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-amber-900 mb-6">عن المطعم</h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    مطعم تنور الديوانية متخصص في تقديم خبز التنور الطازج والفطائر المحضرة بأفضل الطرق التقليدية. نقدم مجموعة متنوعة من الفطائر بحشوات الجبن المختلفة، الزعتر، النوتيلا، والفلافل. كما نشتهر ببيتزا الديوانية الفريدة المحضرة على خبز التنور. جميع منتجاتنا تُخبز طازجة يومياً لنضمن لكم أفضل جودة وأطيب مذاق.
+                </p>
+            </div>
+
+            <div class="text-center">
+                <button onclick="showPage('menu')" class="bg-gradient-to-r from-amber-900 to-amber-700 text-white px-12 py-4 rounded-full text-xl font-bold hover:shadow-xl transform hover:scale-105 transition-all">
+                    استكشف المنيو
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="page-menu" class="page-content hidden">
+        <div class="min-h-screen bg-gradient-to-b from-amber-50 to-white py-12">
+            <div class="container mx-auto px-4">
+                <h1 class="text-5xl font-bold text-center text-amber-900 mb-12">المنيو</h1>
+                
+                <div class="flex flex-wrap justify-center gap-3 mb-12">
+                    <button onclick="filterMenu('all')" class="category-btn px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105 bg-gradient-to-r from-amber-900 to-amber-700 text-white shadow-lg" data-category="all">
+                        <span class="mr-2">🍽️</span>الكل
+                    </button>
+                    <button onclick="filterMenu('bread')" class="category-btn px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105 bg-white text-amber-900 border-2 border-amber-900 hover:bg-amber-50" data-category="bread">
+                        <span class="mr-2">🍞</span>خبز التنور
+                    </button>
+                    <button onclick="filterMenu('pastries')" class="category-btn px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105 bg-white text-amber-900 border-2 border-amber-900 hover:bg-amber-50" data-category="pastries">
+                        <span class="mr-2">🥐</span>فطائر
+                    </button>
+                    <button onclick="filterMenu('special')" class="category-btn px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105 bg-white text-amber-900 border-2 border-amber-900 hover:bg-amber-50" data-category="special">
+                        <span class="mr-2">⭐</span>أطباق خاصة
+                    </button>
+                    <button onclick="filterMenu('drinks')" class="category-btn px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105 bg-white text-amber-900 border-2 border-amber-900 hover:bg-amber-50" data-category="drinks">
+                        <span class="mr-2">☕</span>مشروبات
+                    </button>
+                </div>
+
+                <div id="menu-items" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="page-booking" class="page-content hidden">
+        <div class="min-h-screen bg-gradient-to-b from-amber-50 to-white py-12">
+            <div class="container mx-auto px-4 max-w-5xl">
+                <h1 class="text-5xl font-bold text-center text-amber-900 mb-12">الحجوزات</h1>
+                
+                <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+                    <h2 class="text-3xl font-bold text-amber-900 mb-6 flex items-center gap-3">
+                        <span>🕐</span>
+                        نسبة انشغال المطعم اليوم
+                    </h2>
+                    
+                    <div id="time-slots" class="grid md:grid-cols-2 gap-4 mb-8"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <h2 class="text-3xl font-bold text-amber-900 mb-6 flex items-center gap-3">
+                        <span>📅</span>
+                        احجز طاولتك الآن
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-lg font-bold text-gray-700 mb-2">الاسم</label>
+                                <input type="text" id="booking-name" class="w-full px-4 py-3 border-2 border-amber-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700 text-lg" placeholder="أدخل اسمك">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-lg font-bold text-gray-700 mb-2">رقم الهاتف</label>
+                                <input type="tel" id="booking-phone" class="w-full px-4 py-3 border-2 border-amber-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700 text-lg" placeholder="05xxxxxxxx">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-lg font-bold text-gray-700 mb-2">التاريخ</label>
+                                <input type="date" id="booking-date" class="w-full px-4 py-3 border-2 border-amber-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700 text-lg">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-lg font-bold text-gray-700 mb-2">الوقت</label>
+                                <select id="booking-time" class="w-full px-4 py-3 border-2 border-amber-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700 text-lg">
+                                    <option value="">اختر الوقت</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-lg font-bold text-gray-700 mb-2">عدد الأشخاص</label>
+                                <select id="booking-guests" class="w-full px-4 py-3 border-2 border-amber-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700 text-lg">
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button onclick="submitBooking()" class="w-full bg-gradient-to-r from-amber-900 to-amber-700 text-white py-4 rounded-lg text-xl font-bold hover:shadow-xl transform hover:scale-105 transition-all">
+                            تأكيد الحجز
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="page-contact" class="page-content hidden">
+        <div class="min-h-screen bg-gradient-to-b from-amber-50 to-white py-12">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <h1 class="text-5xl font-bold text-center text-amber-900 mb-12">تواصل معنا</h1>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h2 class="text-3xl font-bold text-amber-900 mb-6">معلومات التواصل</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-amber-100 p-3 rounded-full">
+                                    <span class="text-2xl">📞</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-800 mb-1">الهاتف</h3>
+                                    <p class="text-gray-600 text-lg" dir="ltr">+966 50 123 4567</p>
+                                    <p class="text-gray-600 text-lg" dir="ltr">+966 13 123 4567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="bg-amber-100 p-3 rounded-full">
+                                    <span class="text-2xl">📍</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-800 mb-1">العنوان</h3>
+                                    <p class="text-gray-600 text-lg">حائل، منطقة حائل</p>
+                                    <p class="text-gray-600">المملكة العربية السعودية</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="bg-amber-100 p-3 rounded-full">
+                                    <span class="text-2xl">🕐</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-800 mb-1">ساعات العمل</h3>
+                                    <p class="text-gray-600 text-lg">السبت - الخميس: 12:00 - 23:00</p>
+                                    <p class="text-gray-600 text-lg">الجمعة: 15:00 - 23:00</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="bg-amber-100 p-3 rounded-full">
+                                    <span class="text-2xl">✉️</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-800 mb-1">البريد الإلكتروني</h3>
+                                    <p class="text-gray-600 text-lg" dir="ltr">info@diwaniyahoven.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h2 class="text-3xl font-bold text-amber-900 mb-6">تابعنا</h2>
+                        
+                        <div class="space-y-4 mb-8">
+                            <a href="#" class="flex items-center gap-4 p-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-xl hover:shadow-lg transform hover:scale-105 transition-all">
+                                <span class="text-4xl">📷</span>
+                                <div>
+                                    <p class="font-bold text-lg">إنستقرام</p>
+                                    <p class="text-sm opacity-90">@diwaniyahoven</p>
+                                </div>
+                            </a>
+                            
+                            <a href="#" class="flex items-center gap-4 p-4 bg-blue-600 text-white rounded-xl hover:shadow-lg transform hover:scale-105 transition-all">
+                                <span class="text-4xl">👍</span>
+                                <div>
+                                    <p class="font-bold text-lg">فيسبوك</p>
+                                    <p class="text-sm opacity-90">Diwaniyah Oven</p>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="bg-amber-50 p-6 rounded-xl border-2 border-amber-200">
+                            <h3 class="text-2xl font-bold text-amber-900 mb-3">الشعار</h3>
+                            <div class="flex justify-center">
+                                <div class="w-48 h-48 bg-white rounded-2xl p-4 shadow-lg flex items-center justify-center">
+                                    <svg viewBox="0 0 200 200" class="w-full h-full">
+                                        <circle cx="100" cy="100" r="98" fill="#f5f5dc" stroke="#8b6f47" stroke-width="2"/>
+                                        <path d="M 40 140 Q 40 60, 100 60 Q 160 60, 160 140" fill="none" stroke="#8b6f47" stroke-width="3"/>
+                                        <line x1="100" y1="60" x2="100" y2="140" stroke="#8b6f47" stroke-width="3"/>
+                                        <rect x="50" y="75" width="12" height="12" fill="#8b6f47" transform="rotate(45 56 81)"/>
+                                        <path d="M 56 95 l -3 -5 l -3 5 l -5 -3 l 5 3 l -5 3 l 5 -3 l 3 5 l 3 -5 l 5 3 l -5 -3 l 5 -3 z" fill="#c4a576"/>
+                                        <rect x="50" y="105" width="12" height="12" fill="#8b6f47" transform="rotate(45 56 111)"/>
+                                        <path d="M 120 90 Q 120 105, 135 105 Q 150 105, 150 120 L 150 130 L 120 130 Z" fill="none" stroke="#8b6f47" stroke-width="2.5"/>
+                                        <rect x="40" y="138" width="120" height="8" fill="#8b6f47"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="text-center text-gray-600 mt-4 text-lg">
+                                تنور الديوانية
+                                <br>
+                                <span class="text-sm">Diwaniyah Oven</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-amber-900 to-amber-800 text-white py-8 text-center">
+        <div class="container mx-auto px-4">
+            <div class="mb-4">
+                <div class="w-16 h-16 bg-white rounded-full p-2 mx-auto mb-3 flex items-center justify-center">
+                    <svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="98" fill="#f5f5dc" stroke="#8b6f47" stroke-width="2"/>
+                        <path d="M 40 140 Q 40 60, 100 60 Q 160 60, 160 140" fill="none" stroke="#8b6f47" stroke-width="3"/>
+                        <line x1="100" y1="60" x2="100" y2="140" stroke="#8b6f47" stroke-width="3"/>
+                        <rect x="40" y="138" width="120" height="8" fill="#8b6f47"/>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold">تنور الديوانية</h3>
+                <p class="text-amber-200">Diwaniyah Oven</p>
+            </div>
+            <p class="text-lg">أصالة الطعم... دفء الضيافة</p>
+            <p class="text-amber-200 mt-4">© 2025 جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
